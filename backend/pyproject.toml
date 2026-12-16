@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustlens-backend"
+version = "0.1.0"
+description = "Early Python API foundation for TrustLens."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110,<1",
+  "google-cloud-aiplatform>=1.80,<2",
+  "uvicorn[standard]>=0.29,<1",
+]
+
+[project.optional-dependencies]
+test = [
+  "httpx>=0.27,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["trustlens_api*"]
