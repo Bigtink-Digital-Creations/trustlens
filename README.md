@@ -71,6 +71,19 @@ npm start      # Serve the production build
 
 Run `npm run build` before `npm start`.
 
+## Container image
+
+Published release images are available from GitHub Container Registry:
+
+```bash
+docker pull ghcr.io/bigtink-digital-creations/trustlens:v0.1.0
+docker run --rm -p 3000:3000 ghcr.io/bigtink-digital-creations/trustlens:v0.1.0
+```
+
+Then open [http://localhost:3000](http://localhost:3000). Release images are
+built from the matching Git tag. The `latest` tag is reserved for stable
+releases and is not assigned to pre-releases.
+
 ## Project structure
 
 ```text
@@ -82,6 +95,8 @@ app/
   page.tsx          Homepage
   layout.tsx        Root layout and site metadata
   globals.css       Site styles
+Dockerfile          Production container build
+.github/workflows/  Release container publishing
 ```
 
 ## Safety, privacy, and clinical use
