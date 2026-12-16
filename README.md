@@ -2,6 +2,9 @@
 
 **Connected healthcare systems, with carefully governed AI.**
 
+![Uploading image.png…]()
+
+
 TrustLens is an open-source healthcare technology initiative building connected
 digital services for healthcare providers, medical companies, laboratories,
 pharmacies, public-health teams, government organisations, and the people they
