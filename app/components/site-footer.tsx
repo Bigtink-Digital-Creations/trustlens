@@ -46,7 +46,7 @@ export default function SiteFooter() {
 
         <div className="footer-bottom">
           <span>© 2026 TrustLens AI. All rights reserved.</span>
-          <p>Product directions are proposed; clinical use requires appropriate review and authorisation.</p>
+          <p>Clinical use requires appropriate evidence, qualified review and authorisation.</p>
           <a href="mailto:hello@trustlens.ai">Contact ↗</a>
         </div>
       </div>

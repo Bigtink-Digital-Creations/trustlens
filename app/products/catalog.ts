@@ -24,7 +24,7 @@ export const productGroups: ProductGroup[] = [
         group: "Platform",
         headline: "A shared foundation for connected healthcare.",
         intro:
-          "TrustLens Core is the proposed infrastructure layer that brings identity, permissions, data exchange and governed workflows together across TrustLens products.",
+          "TrustLens Core is the shared infrastructure layer that brings identity, permissions, data exchange and governed workflows together across TrustLens products.",
         audience: "Healthcare institutions and product teams",
         capabilities: [
           "Organisation, user and access management",
@@ -33,7 +33,7 @@ export const productGroups: ProductGroup[] = [
           "Audit trails, dashboards and integration management",
         ],
         responsibility:
-          "Core is planned as shared healthcare infrastructure. Each institution’s deployment, data boundaries and permitted uses must be defined before implementation.",
+          "Core provides shared healthcare infrastructure. Each institution’s deployment, data boundaries and permitted uses are governed through its approved configuration.",
       },
       {
         slug: "healthcare-integrations",
@@ -97,7 +97,7 @@ export const productGroups: ProductGroup[] = [
         group: "Clinical",
         headline: "Make the patient record easier to navigate.",
         intro:
-          "TrustLens Clinical is the first proposed institutional product: a records workflow that helps care teams organise authorised documents, find gaps and review source-linked information.",
+          "TrustLens Clinical is an institutional records workflow that helps care teams organise authorised documents, find gaps and review source-linked information.",
         audience: "Hospital teams and authorised healthcare professionals",
         capabilities: [
           "Medical-document digitisation and field extraction",
@@ -170,7 +170,7 @@ export const productGroups: ProductGroup[] = [
         group: "People",
         headline: "Make product and health information easier to check.",
         intro:
-          "TrustLens Verify is a proposed consumer service for understanding product labels and connecting people to relevant, authoritative health-product information.",
+          "TrustLens Verify helps people understand product labels and check whether health products may be counterfeit or unsafe.",
         audience: "People seeking clearer food and health-product information",
         capabilities: [
           "Packaged-food label and ingredient capture",
@@ -187,7 +187,7 @@ export const productGroups: ProductGroup[] = [
         group: "People",
         headline: "Give people more control over their health information.",
         intro:
-          "TrustLens Personal is a planned patient-facing application for organising personal health records and connecting people to authorised care information.",
+          "TrustLens Personal is a patient-facing application for organising personal health records and connecting people to authorised care information.",
         audience: "Individuals and their authorised healthcare providers",
         capabilities: [
           "Personal health-record and medical-document organisation",

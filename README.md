@@ -32,10 +32,10 @@ official recall notice, regulatory investigation, or laboratory testing.
 
 ## What this repository contains
 
-This repository contains the TrustLens public website and an early Python API
+This repository contains the TrustLens public website and Python API
 foundation. The public repository is an open-source part of the wider TrustLens
-platform; it does not expose every private organisational deployment or
-production integration.
+platform; it does not expose every organisational deployment or production
+integration.
 
 The repository should not be treated as a complete, clinically validated
 decision-support system. Institutional workflows and regulated healthcare
@@ -76,7 +76,7 @@ repository.
 - React 19
 - TypeScript
 - Tailwind CSS 4
-- Python 3.11+ with FastAPI for the early backend API
+- Python 3.11+ with FastAPI for the backend API
 
 ## Run locally
 
@@ -189,10 +189,11 @@ Dockerfile          Production container build
 
 ## Safety, privacy, and clinical use
 
-This project is an early website and product prototype. Do not use it to
-diagnose, treat, or make decisions about a person's health. Proposed clinical
+TrustLens provides product-verification and healthcare technology services for
+organisations and people. Do not use general-purpose model output to diagnose,
+treat, or make decisions about a person's health. Clinical and regulated
 workflows require appropriate evidence, qualified professional oversight,
-institutional approval, and regulatory review before any real-world use.
+institutional approval, and regulatory review before real-world use.
 
 Use synthetic prompts and test data only. Do not send real patient information
 or protected health information to the model endpoint. A configured inference

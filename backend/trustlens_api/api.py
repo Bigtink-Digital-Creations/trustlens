@@ -15,9 +15,9 @@ from trustlens_api.settings import Settings
 
 _logger = logging.getLogger("trustlens.request")
 _CLINICAL_DISCLAIMER = (
-    "Research and development prototype only. Not for diagnosis, treatment, "
-    "triage, or patient-management decisions. Verify generated content "
-    "independently."
+    "AI-generated content is not clinically approved evidence. Not for "
+    "diagnosis, treatment, triage, or patient-management decisions. Verify "
+    "generated content independently."
 )
 
 
