@@ -1,0 +1,17 @@
+{
+  "resourceType": "CapabilityStatement",
+  "fhirVersion": "4.0.1",
+  "software": {
+    "name": "Synthetic TrustLens FHIR Server"
+  },
+  "rest": [
+    {
+      "resource": [
+        {"type": "Patient"},
+        {"type": "Observation"},
+        {"type": "Medication"},
+        {"type": "Patient"}
+      ]
+    }
+  ]
+}

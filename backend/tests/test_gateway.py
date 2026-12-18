@@ -97,6 +97,23 @@ class VertexMedGemmaGatewayTests(unittest.TestCase):
             ],
         )
 
+    def test_rejects_empty_vertex_response(self):
+        class FakeEndpoint:
+            def predict(self, **kwargs):
+                return SimpleNamespace(
+                    predictions={
+                        "choices": [{"message": {"content": "  "}}]
+                    }
+                )
+
+        gateway = VertexMedGemmaGateway(
+            self.settings(),
+            endpoint_factory=lambda **kwargs: FakeEndpoint(),
+        )
+
+        with self.assertRaises(ModelGatewayError):
+            gateway.generate("Synthetic test prompt", max_tokens=80)
+
 
 if __name__ == "__main__":
     unittest.main()

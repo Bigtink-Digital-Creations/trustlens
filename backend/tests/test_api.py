@@ -5,6 +5,7 @@ import httpx
 
 from trustlens_api.api import create_app
 from trustlens_api.settings import Settings
+from trustlens_api.integrations.fhir import FHIRMetadata
 
 
 class FakeGateway:
@@ -93,6 +94,63 @@ class APIEndpointTests(unittest.TestCase):
         )
 
         self.assertEqual(response.status_code, 422)
+
+    def test_health_routes_report_liveness_and_readiness(self):
+        app = create_app(settings=Settings(api_key="test-key"))
+
+        live = self.request(app, "GET", "/health/live")
+        ready = self.request(app, "GET", "/health/ready")
+
+        self.assertEqual(live.status_code, 200)
+        self.assertEqual(live.json(), {"status": "ok"})
+        self.assertEqual(
+            ready.json(),
+            {
+                "status": "ok",
+                "model_gateway": "disabled",
+                "fhir_integration": "disabled",
+            },
+        )
+
+    def test_fhir_metadata_route_requires_key_and_configuration(self):
+        settings = Settings(
+            api_key="test-key",
+            fhir_server_base_url="https://fhir.example.test/r4",
+        )
+
+        class FakeFHIRClient:
+            def read_capability_statement(self):
+                return FHIRMetadata(
+                    fhir_version="4.0.1",
+                    server_name="Synthetic FHIR Server",
+                    resource_types=["Medication", "Observation", "Patient"],
+                )
+
+        app = create_app(settings=settings, fhir_client=FakeFHIRClient())
+
+        unauthorized = self.request(
+            app,
+            "GET",
+            "/api/v1/integrations/fhir/metadata",
+        )
+        self.assertEqual(unauthorized.status_code, 401)
+
+        response = self.request(
+            app,
+            "GET",
+            "/api/v1/integrations/fhir/metadata",
+            headers={"X-API-Key": "test-key"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(),
+            {
+                "fhir_version": "4.0.1",
+                "server_name": "Synthetic FHIR Server",
+                "resource_types": ["Medication", "Observation", "Patient"],
+            },
+        )
+        self.assertIn("X-Request-ID", response.headers)
 
 
 if __name__ == "__main__":

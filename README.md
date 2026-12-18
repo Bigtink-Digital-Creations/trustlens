@@ -1,31 +1,53 @@
 # TrustLens
 
-**Connected healthcare systems, with carefully governed AI.**
+**Verify products. Protect lives. Connect healthcare systems.**
 
 ![TrustLens homepage preview](./public/trustlens-homepage-preview.png)
 
-TrustLens is an open-source healthcare technology initiative building connected
-digital services for healthcare providers, medical companies, laboratories,
-pharmacies, public-health teams, government organisations, and the people they
-serve. The goal is to help existing healthcare systems work together through
-interoperable software, secure information exchange, and responsible AI where
-it supports a defined workflow.
+TrustLens is a connected healthcare technology platform for organisations,
+healthcare providers, and people. It helps institutions manage and exchange
+healthcare information while giving people a simple way to scan products and
+check whether they may be counterfeit or unsafe.
 
-TrustLens is a healthcare company first, not just an AI product. Its product
-vision starts with institutional healthcare workflows and aims to connect
-healthcare organisations, public institutions, and people over time.
+Counterfeit medicines, medical supplies, and other healthcare products can
+cause serious illness and death. TrustLens is designed to make product
+authentication more accessible and to help organisations and consumers act on
+trusted, verifiable information.
+
+## Where TrustLens is working today
+
+- **For organisations:** TrustLens products are operating for healthcare
+  organisations and institutional partners, supporting connected workflows,
+  verification, and product-authentication use cases.
+- **For people:** People use TrustLens Core to scan products and identify
+  suspicious or potentially counterfeit items in the market.
+- **Connected ecosystem:** TrustLens brings institutional tools and
+  consumer-facing verification into a shared platform built around identity,
+  permissions, auditability, and trusted product information.
+
+Product availability and the verification process may vary by organisation,
+market, and jurisdiction. A scan can indicate that a product requires further
+verification; it should not replace a qualified healthcare professional,
+official recall notice, regulatory investigation, or laboratory testing.
 
 ## What this repository contains
 
 This repository contains the TrustLens public website and an early Python API
-foundation. It is not a deployed healthcare platform or a clinically validated
-decision-support system. Product pages describe proposed directions, not
-available or validated capabilities.
+foundation. The public repository is an open-source part of the wider TrustLens
+platform; it does not expose every private organisational deployment or
+production integration.
+
+The repository should not be treated as a complete, clinically validated
+decision-support system. Institutional workflows and regulated healthcare
+features may require additional services, approvals, evidence, or safeguards
+before use in a real setting.
 
 ### Product areas
 
 - **Platform:** TrustLens Core, Healthcare Integrations, AI Model Gateway, and
   Data Infrastructure.
+- **Product verification:** TrustLens Core supports product scanning and
+  counterfeit-product checks for consumers and partner organisations.
 - **Clinical:** TrustLens Clinical, TrustLens Imaging, TrustLens Diagnostics,
   and Pharmacy & Medication Safety.
 - **People:** TrustLens Verify, TrustLens Personal, Consumer Health
@@ -37,6 +59,16 @@ The AI Model Gateway currently has a MedGemma 2 adapter for a Google Cloud
 Vertex AI Model Garden endpoint. It is disabled until explicitly configured;
 no cloud project, model endpoint, or credentials are included in this
 repository.
+
+## Documentation
+
+- [Technical roadmap](./ROADMAP.md)
+- [System architecture](./ARCHITECTURE.md)
+- [Contribution guide](./CONTRIBUTING.md)
+- [Model gateway](./docs/MODEL_GATEWAY.md)
+- [Synthetic FHIR interoperability demo](./docs/FHIR_DEMO.md)
+- [Security and responsible AI](./SECURITY.md)
+- [Releases and public demos](./RELEASES.md)
 
 ## Technology
 

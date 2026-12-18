@@ -1,5 +1,6 @@
 import json
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
@@ -114,6 +115,32 @@ class FHIRMetadataClientTests(unittest.TestCase):
         ):
             with self.assertRaises(FHIRIntegrationError):
                 client.read_capability_statement()
+
+    def test_normalizes_synthetic_fixture(self):
+        fixture_path = (
+            Path(__file__).parent / "fixtures" / "synthetic-capability-statement.json"
+        )
+        payload = json.loads(fixture_path.read_text(encoding="utf-8"))
+        client = FHIRMetadataClient(
+            Settings(
+                api_key="test-key",
+                fhir_server_base_url="https://fhir.example.test/r4",
+            )
+        )
+
+        with patch(
+            "trustlens_api.integrations.fhir.build_opener",
+            return_value=FakeOpener(
+                response=FakeResponse(json.dumps(payload).encode())
+            ),
+        ):
+            result = client.read_capability_statement()
+
+        self.assertEqual(result.fhir_version, "4.0.1")
+        self.assertEqual(
+            result.resource_types,
+            ["Medication", "Observation", "Patient"],
+        )
 
 
 if __name__ == "__main__":
